@@ -46,7 +46,7 @@ function Music() {
         let active = true;
 
         async function loadCatalog() {
-            const music = await loadMusic();
+            const music = (await loadMusic()) ?? {};
             const [tracks, artists, albums, playlists] = await Promise.all([
                 Promise.all((music.favourite_tracks ?? []).map((entry) => spotifyIdFrom(entry, 'track')).filter(Boolean).map(getTrack)),
                 Promise.all((music.favourite_artists ?? []).map((entry) => spotifyIdFrom(entry, 'artist')).filter(Boolean).map(getArtist)),
@@ -58,8 +58,8 @@ function Music() {
         }
 
         loadCatalog()
-            .catch(() => {
-                if (active) setError('Spotify is taking a little longer than usual. Please refresh and try again.');
+            .catch((loadError) => {
+                if (active) setError(loadError.message || 'Unable to load music. Please try again later.');
             })
             .finally(() => {
                 if (active) setLoading(false);
@@ -96,7 +96,7 @@ function Music() {
                     <>
                         {featuredTrack && (
                             <section className="music-featured" aria-labelledby="featured-title">
-                                <Artwork src={imageOf(featuredTrack.album)} alt={`${featuredTrack.album.name} cover`} />
+                                <Artwork src={imageOf(featuredTrack.album)} alt={`${featuredTrack.album?.name ?? 'Unknown album'} cover`} />
                                 <div className="music-featuredContent">
                                     <p className="music-kicker">On repeat</p>
                                     <h2 id="featured-title">{featuredTrack.name}</h2>

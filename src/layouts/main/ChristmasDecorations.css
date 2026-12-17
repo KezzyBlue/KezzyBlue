@@ -1,0 +1,258 @@
+.christmasLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 995;
+    overflow: hidden;
+}
+
+/* =========================================
+   1. Fairy Lights along the top edge
+   ========================================= */
+.christmasLights {
+    position: fixed;
+    top: -4px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 24px;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 997;
+}
+
+.christmasLights::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1b4332, #2d6a4f, #1b4332);
+    opacity: 0.75;
+}
+
+.lightBulb {
+    position: relative;
+    width: 11px;
+    height: 16px;
+    margin-top: 6px;
+    border-radius: 50% 50% 55% 55%;
+    animation: twinkleBulb 2.2s ease-in-out infinite;
+}
+
+.lightBulb::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 2px 2px 0 0;
+    background: #1b4332;
+}
+
+.light-red {
+    background: #ff4d5a;
+    box-shadow: 0 0 10px 2px rgba(255, 77, 90, 0.75);
+}
+
+.light-gold {
+    background: #ffd166;
+    box-shadow: 0 0 10px 2px rgba(255, 209, 102, 0.8);
+}
+
+.light-green {
+    background: #38d399;
+    box-shadow: 0 0 10px 2px rgba(56, 211, 153, 0.75);
+}
+
+.light-blue {
+    background: #64dfdf;
+    box-shadow: 0 0 10px 2px rgba(100, 223, 223, 0.75);
+}
+
+@keyframes twinkleBulb {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(0.9);
+    }
+}
+
+/* =========================================
+   2. Falling Snowflakes
+   ========================================= */
+.snowfallContainer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: fixed;
+    top: -10vh;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(186, 230, 253, 0.85);
+    user-select: none;
+    will-change: transform;
+    animation-name: snowfallFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes snowfallFall {
+    0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(var(--snow-drift, 15px), 50vh, 0) rotate(180deg);
+    }
+    100% {
+        transform: translate3d(0, 112vh, 0) rotate(360deg);
+    }
+}
+
+/* =========================================
+   3. Corner Christmas Tree
+   ========================================= */
+.christmasTreeCorner {
+    position: fixed;
+    right: 12px;
+    bottom: 0;
+    width: 190px;
+    height: auto;
+    pointer-events: none;
+    z-index: 996;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.25));
+}
+
+.treeGlow {
+    position: absolute;
+    inset: 15% 10% 10% 10%;
+    background: radial-gradient(circle, rgba(255, 209, 102, 0.28) 0%, rgba(230, 57, 70, 0.12) 45%, transparent 72%);
+    filter: blur(12px);
+    z-index: -1;
+}
+
+.christmasTreeSvg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.treeStar {
+    transform-origin: 110px 17px;
+    animation: starPulse 2s ease-in-out infinite;
+}
+
+.ornament {
+    animation: ornamentGlow 2.4s ease-in-out infinite;
+}
+
+.orn-2 {
+    animation-delay: 0.7s;
+}
+
+.orn-3 {
+    animation-delay: 1.4s;
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.9));
+    }
+    50% {
+        transform: scale(1.12);
+        filter: drop-shadow(0 0 12px rgba(255, 230, 130, 1));
+    }
+}
+
+@keyframes ornamentGlow {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.55;
+    }
+}
+
+@media (max-width: 856px) {
+    .christmasTreeCorner {
+        width: 120px;
+        right: 4px;
+    }
+    .lightBulb:nth-child(even) {
+        display: none;
+    }
+}
+
+/* =========================================
+   4. Santa Hat & Snow Trim on Boxes
+   ========================================= */
+[data-festive="christmas"] .box,
+[data-festive="christmas"] .headerContainer,
+[data-festive="christmas"] .achieve-card,
+[data-festive="christmas"] .navbarContainer,
+[data-festive="christmas"] footer {
+    position: relative;
+}
+
+/* Santa Hat SVG perched on top-right corner of boxes, header, cards, and music player */
+[data-festive="christmas"] .box::after,
+[data-festive="christmas"] .headerContainer::after,
+[data-festive="christmas"] .achieve-card::after,
+[data-festive="christmas"] .musicContainer::after {
+    content: "";
+    position: absolute;
+    top: -22px;
+    right: -14px;
+    width: 52px;
+    height: 46px;
+    pointer-events: none;
+    z-index: 20;
+    transform: rotate(14deg);
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.25));
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cpath d='M12 38 C16 14, 34 6, 52 16 C44 22, 42 30, 44 38 Z' fill='%23d62828'/%3E%3Cpath d='M16 36 C20 18, 34 11, 47 16 C41 21, 38 28, 39 36 Z' fill='%23e63946'/%3E%3Ccircle cx='54' cy='18' r='6.5' fill='%23ffffff'/%3E%3Crect x='8' y='35' width='40' height='11' rx='5.5' fill='%23ffffff'/%3E%3Crect x='10' y='38' width='36' height='5' rx='2.5' fill='%23edf6ff'/%3E%3C/svg%3E");
+}
+
+/* Slightly smaller hat on compact music player */
+[data-festive="christmas"] .musicContainer::after {
+    width: 44px;
+    height: 38px;
+    top: -19px;
+    right: -11px;
+}
+
+/* Holly berry accent on navbar */
+[data-festive="christmas"] .navbarContainer::after {
+    content: "🎄";
+    position: absolute;
+    top: -14px;
+    left: -10px;
+    font-size: 20px;
+    pointer-events: none;
+    transform: rotate(-12deg);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
+/* Frosted snow-cap highlight along top edge of boxes */
+[data-festive="christmas"] .box,
+[data-festive="christmas"] .headerContainer,
+[data-festive="christmas"] .navbarContainer,
+[data-festive="christmas"] footer,
+[data-festive="christmas"] .achieve-card {
+    box-shadow:
+        inset 0 3px 0 0 rgba(255, 255, 255, 0.72),
+        0 1px 2px var(--shadow),
+        0 6px 18px var(--shadow),
+        0 0 18px rgba(214, 40, 40, 0.14);
+}

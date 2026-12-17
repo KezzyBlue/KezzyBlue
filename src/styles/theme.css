@@ -97,3 +97,53 @@
     filter:
         brightness(0) invert(95%) sepia(5%) saturate(100%) hue-rotate(180deg);
 }
+
+[data-festive="christmas"] {
+    --bg0: rgb(253, 250, 248);
+    --bg1: rgb(246, 251, 248);
+    --bg2: rgba(224, 240, 232, 0.82);
+
+    --border: 1px solid rgba(198, 40, 40, 0.28);
+
+    --bg-hover: rgb(27, 117, 68);
+    --active: rgb(198, 40, 40);
+
+    --musicHover: rgb(36, 122, 74);
+    --musicActive: rgb(185, 36, 44);
+    --primary: rgb(214, 40, 40);
+    --primary-soft: rgb(46, 155, 92);
+    --shadow: rgba(28, 56, 42, 0.16);
+
+    --video-overlay:
+        linear-gradient(to top,
+                rgba(248, 252, 255, 0.82) 0%,
+                rgba(235, 246, 252, 0.5) 40%,
+                rgba(210, 234, 248, 0.22) 75%,
+                rgba(210, 234, 248, 0.08) 100%);
+    --card: rgba(228, 244, 236, 0.78);
+}
+
+[data-theme="dark"][data-festive="christmas"] {
+    --bg0: rgb(19, 28, 25);
+    --bg1: rgb(26, 39, 34);
+    --bg2: rgba(45, 72, 60, 0.72);
+
+    --border: 1px solid rgba(255, 209, 102, 0.3);
+
+    --bg-hover: rgb(35, 130, 78);
+    --active: rgb(204, 45, 53);
+
+    --musicHover: rgb(36, 116, 72);
+    --musicActive: rgb(192, 42, 49);
+    --primary: rgb(230, 57, 70);
+    --primary-soft: rgb(255, 209, 102);
+    --shadow: rgba(0, 12, 8, 0.42);
+
+    --video-overlay:
+        linear-gradient(to top,
+                rgba(13, 24, 21, 0.92) 0%,
+                rgba(20, 36, 31, 0.68) 40%,
+                rgba(20, 36, 31, 0.35) 75%,
+                rgba(20, 36, 31, 0.14) 100%);
+    --card: rgba(34, 58, 49, 0.78);
+}

@@ -34,32 +34,115 @@
     position: fixed;
     inset: 0;
 
-    
-
     z-index: -1;
     pointer-events: none;
 }
-.uiToggle
-{
+
+.uiToggleWrapper {
     position: fixed;
     left: 10px;
     top: 10px;
+    z-index: 1000;
+    font-family: "Exo 2", sans-serif;
+}
+
+.uiToggle {
     background-color: var(--bg0);
     display: flex;
-    width: 50px;
+    min-width: 58px;
     height: 50px;
+    padding: 0 11px;
+    gap: 4px;
     color: var(--text0);
     align-items: center;
     justify-content: center;
-    border: none;
     cursor: pointer;
-
     user-select: none;
-    z-index: 999;
     border-radius: 10px;
     border: var(--border);
     box-shadow:
         0 1px 2px var(--shadow),
         0 4px 12px var(--shadow),
         0 12px 30px var(--shadow);
+}
+
+.uiToggle:hover {
+    background-color: var(--bg1);
+}
+
+.uiToggle.festive {
+    border-color: #d62828;
+    color: #d62828;
+    box-shadow:
+        0 0 0 2px rgba(214, 40, 40, 0.16),
+        0 4px 14px var(--shadow);
+}
+
+.uiToggleChevron {
+    transition: transform 0.2s ease;
+}
+
+.uiToggleChevron.open {
+    transform: rotate(180deg);
+}
+
+.uiToggleMenu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 155px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: var(--bg0);
+    border: var(--border);
+    border-radius: 12px;
+    box-shadow:
+        0 4px 16px var(--shadow),
+        0 12px 32px var(--shadow);
+    animation: dropdownFadeIn 0.15s ease;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.uiToggleOption {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text1);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+}
+
+.uiToggleOption:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-hover);
+}
+
+.uiToggleOption.activeMode {
+    background-color: var(--active);
+    color: var(--text-hover);
+}
+
+.uiToggleOption.christmasOption:not(.activeMode):hover {
+    background-color: #c1121f;
+    color: #ffffff;
 }
